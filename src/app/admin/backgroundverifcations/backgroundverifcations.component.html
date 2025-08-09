@@ -1,0 +1,20 @@
+<h3>Background Verifications</h3>
+<div *ngIf="loading">Loading...</div>
+<table *ngIf="!loading" border="1" cellspacing="0" cellpadding="6">
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>UserId</th>
+      <th>Status</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let v of verifications">
+      <td>{{ v.id }}</td>
+      <td>{{ v.userId }}</td>
+      <td>{{ v.status }}</td>
+      <td>{{ v.notes }}</td>
+    </tr>
+  </tbody>
+</table>

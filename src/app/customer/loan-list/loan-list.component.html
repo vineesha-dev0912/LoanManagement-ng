@@ -1,0 +1,6 @@
+<h3>Your Loans</h3>
+<div *ngIf="loading">Loading...</div>
+<ul *ngIf="!loading">
+  <li *ngFor="let loan of loans">{{ loan | json }}</li>
+  <li *ngIf="loans.length===0">No loans found.</li>
+  </ul>

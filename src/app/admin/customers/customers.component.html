@@ -1,0 +1,36 @@
+<div class="page container">
+  <h3>Customers</h3>
+  <div *ngIf="loading" class="card">Loading...</div>
+  <div class="table-wrap" *ngIf="!loading">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of customers">
+          <td>{{ c.userId }}</td>
+          <td>{{ c.name }}</td>
+          <td>{{ c.email }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'badge-success': c.status==='Approved',
+              'badge-danger': c.status==='Rejected',
+              'badge-warning': c.status==='Pending',
+              'badge-muted': !c.status
+            }">{{ c.status || 'N/A' }}</span>
+          </td>
+          <td>
+            <button class="btn btn-success" (click)="approve(c)">Approve</button>
+            <button class="btn btn-danger" (click)="reject(c)" style="margin-left:8px">Reject</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

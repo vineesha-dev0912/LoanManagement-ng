@@ -1,0 +1,8 @@
+<h2>Profile</h2>
+<div *ngIf="user; else noUser">
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  <p><strong>Role:</strong> {{ user.role }}</p>
+</div>
+<ng-template #noUser>
+  <p>No user loaded.</p>
+</ng-template>
