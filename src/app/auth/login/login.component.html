@@ -1,0 +1,18 @@
+<div class="page page-center">
+  <div class="card card-sm" style="width:100%">
+    <h2 style="margin-top:0">Admin Login</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="login-form">
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="admin@123.com" />
+      <small *ngIf="form.controls.email.touched && form.controls.email.invalid">Valid email required</small>
+
+      <label>Password</label>
+      <input type="password" formControlName="password" placeholder="Password" />
+      <small *ngIf="form.controls.password.touched && form.controls.password.invalid">Min 3 characters</small>
+
+      <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+      <button class="btn btn-primary" type="submit" [disabled]="submitting">Login</button>
+    </form>
+    <p>Need an account? <a routerLink="/auth/register">Register</a></p>
+  </div>
+</div>
